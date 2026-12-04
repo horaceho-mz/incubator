@@ -488,21 +488,48 @@
             cheatContainer.appendChild(button);
             return button.onclick;
         }
+        // toggles are always green on / red off; themes only color the non-toggle buttons
+        const toggleColors = { on: "#47A547", off: "#A02626" };
         async function setCheats(mode, scripts, nameOnly) {
             cheats.innerHTML = "";
             headerText.firstChild.innerText = `${mode}${nameOnly ? "" : " Cheats"}`;
             cheats.append(headerText);
 
             for (let i = 0; i < scripts.length; i++) {
-                let { name, description, type, inputs, enabled, run, element, buttonClass } = scripts[i];
+                let { name, description, type, inputs, enabled, run, element, buttonClass, showCount, showRate } = scripts[i];
                 let toggle = type == "toggle";
                 if (!element) {
+                    // black pill to the left of the button showing how many times it was clicked
+                    const counter = showCount
+                        ? createElement("div", {
+                              style: { background: "black", color: "white", borderRadius: "7px", padding: "6px 10px", margin: "10px 0", fontSize: "18px", textAlign: "center", minWidth: "20px" },
+                              textContent: String(scripts[i].count || 0),
+                          })
+                        : null;
+                    const rateBadge = showRate
+                        ? (scripts[i].rateEl = createElement("div", {
+                              style: {
+                                  background: "black",
+                                  color: "white",
+                                  borderRadius: "7px",
+                                  padding: "6px 10px",
+                                  margin: "10px 0",
+                                  fontSize: "18px",
+                                  textAlign: "center",
+                                  minWidth: "68px",
+                                  whiteSpace: "nowrap",
+                                  fontVariantNumeric: "tabular-nums",
+                                  contain: "layout paint",
+                              },
+                              textContent: "0q/s",
+                          }))
+                        : null;
                     const button = createElement(
                         "div",
                         {
                             className: buttonClass ? `scriptButton ${buttonClass}` : "scriptButton",
                             // a cheat with its own class paints its own background; an inline one would win over it
-                            style: buttonClass ? {} : { background: toggle ? (enabled ? "var(--enabledButton)" : "var(--disabledButton)") : "var(--defaultButton)" },
+                            style: buttonClass ? {} : { background: toggle ? (enabled ? toggleColors.on : toggleColors.off) : "var(--defaultButton)" },
                         },
                         createElement("div", {
                             className: "cheatName",
@@ -517,7 +544,8 @@
                             this,
                             args.map((c) => (c.type == "number" ? parseInt("0" + c.value) : c.nodeName == "SELECT" ? JSON.parse(c.value) : c.data || c.value))
                         );
-                        if (toggle) button.style.background = this.enabled ? "var(--enabledButton)" : "var(--disabledButton)";
+                        if (toggle) button.style.background = this.enabled ? toggleColors.on : toggleColors.off;
+                        if (counter) counter.textContent = this.count = (this.count || 0) + 1;
                     }.bind(scripts[i]);
                     if (inputs?.length)
                         for (let i = 0; i < inputs.length; i++) {
@@ -569,7 +597,8 @@
                                 button.appendChild(input);
                             }
                         }
-                    scripts[i].element = button;
+                    // display:contents lets the counter/rate badge sit beside the button in the list's flex layout without a wrapper box
+                    scripts[i].element = counter || rateBadge ? createElement("div", { style: { display: "contents" } }, ...[counter, button, rateBadge].filter(Boolean)) : button;
                 }
                 cheats.appendChild(scripts[i].element);
             }
@@ -1483,6 +1512,240 @@
         }
 
         const Cheats = {
+            solo: [
+                {
+                    name: "Start Farming",
+                    description: "Answers every question correctly and skips straight past the feedback delay",
+                    type: "toggle",
+                    showRate: true,
+                    enabled: false,
+                    data: null,
+                    run: function () {
+                        if (!this.enabled) {
+                            this.enabled = true;
+                            // /study strips correctAnswers until submit; cache them per set+question for repeats
+                            const known = new Map();
+                            let lastQuestion = null;
+                            let lastFeedback = null;
+                            let sentAt = 0;
+                            let inFlight = false;
+                            let answered = 0;
+                            let lastRateAt = Date.now();
+                            let seenStudy = false;
+                            let studyHost = null;
+                            let stopped = false;
+                            let timer = null;
+                            let yields = 0;
+                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                            const noAnimStyle = document.createElement?.("style");
+                            if (noAnimStyle) {
+                                noAnimStyle.textContent =
+                                    "#app, #app * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; } " +
+                                    "#app [class*='questionWrapper'] > canvas { display: none !important; }";
+                                (document.head || document.documentElement)?.appendChild(noAnimStyle);
+                            }
+                            const origPlay = typeof HTMLMediaElement === "function" ? HTMLMediaElement.prototype.play : null;
+                            const muteStudyPlay = origPlay
+                                ? function () {
+                                      if (this.src && /correctSound|incorrectSound/.test(this.src)) return Promise.resolve();
+                                      return origPlay.apply(this, arguments);
+                                  }
+                                : null;
+                            if (muteStudyPlay) HTMLMediaElement.prototype.play = muteStudyPlay;
+
+                            const isStudy = (f) => f?.memoizedProps?.sendAnswerNext && Array.isArray(f.memoizedProps?.questions);
+                            const findInSubtree = (root, limit = 16) => {
+                                const stack = [root];
+                                for (let n = 0; stack.length && n < limit; n++) {
+                                    const f = stack.pop();
+                                    if (isStudy(f)) return f;
+                                    if (f.sibling) stack.push(f.sibling);
+                                    if (f.child) stack.push(f.child);
+                                }
+                                return null;
+                            };
+                            const cacheHost = (studyFiber) => {
+                                let p = studyFiber.return;
+                                while (p && (!p.stateNode || p.stateNode.nodeType !== 1 || p.memoizedProps?.className?.includes?.("blocker"))) p = p.return;
+                                if (p?.stateNode?.nodeType === 1) studyHost = p.stateNode;
+                            };
+                            const findStudy = () => {
+                                // Fast path: read live React fiber directly from cached mounted parent host (0 DOM queries, 0 BFS)
+                                if (studyHost && studyHost.isConnected !== false) {
+                                    const hostFiber = getFiber(studyHost);
+                                    const hit = hostFiber?.child ? findInSubtree(hostFiber.child) : null;
+                                    if (hit || seenStudy) return hit;
+                                } else if (studyHost) {
+                                    studyHost = null;
+                                    seenStudy = false;
+                                }
+                                const el = document.querySelector("[class*='answerButton'], [class*='answerContainer'], [class*='typingAnswerWrapper'], [class*='feedbackContainer']");
+                                if (el) {
+                                    for (let f = getFiber(el); f; f = f.return) {
+                                        if (isStudy(f)) {
+                                            cacheHost(f);
+                                            return f;
+                                        }
+                                    }
+                                    return null;
+                                }
+                                const root = getRootFiber();
+                                if (!root) return null;
+                                const queue = [root];
+                                while (queue.length) {
+                                    const f = queue.shift();
+                                    if (isStudy(f)) {
+                                        cacheHost(f);
+                                        return f;
+                                    }
+                                    for (let c = f.child; c; c = c.sibling) queue.push(c);
+                                }
+                                return null;
+                            };
+
+                            const schedule = (ms) => {
+                                if (stopped || timer) return;
+                                timer = setTimeout(() => {
+                                    timer = null;
+                                    tick();
+                                }, ms);
+                            };
+                            const channel = typeof MessageChannel === "function" ? new MessageChannel() : null;
+                            if (channel) channel.port1.onmessage = () => tick();
+                            const wake = () => {
+                                if (stopped) return;
+                                if (channel) channel.port2.postMessage(null);
+                                else schedule(0);
+                            };
+                            // Allow a few zero-clamp MessageChannel turns for React to commit before falling back to setTimeout
+                            const retryCommit = (fallbackMs = 4) => {
+                                if (++yields <= 4) wake();
+                                else schedule(fallbackMs);
+                            };
+
+                            const tick = () => {
+                                if (stopped || !this.enabled) return;
+                                try {
+                                    const studyFiber = findStudy();
+                                    if (studyFiber) {
+                                        seenStudy = true;
+                                        const study = studyFiber.memoizedProps;
+                                        const q = study.questions?.[study.currentIndex];
+                                        const fb = study.feedbacks?.[study.currentIndex];
+                                        let setId = "";
+                                        for (let p = studyFiber.return; p; p = p.return) {
+                                            if (p.memoizedProps?.basicGameInfo) {
+                                                setId = p.memoizedProps.basicGameInfo.questionSetId || "";
+                                                break;
+                                            }
+                                        }
+                                        const key = `${setId}:${q?.number ?? q?.text ?? ""}`;
+                                        if (fb) {
+                                            if (q && fb.correctAnswers?.length) known.set(key, fb.correctAnswers);
+                                            if (fb === lastFeedback) {
+                                                retryCommit();
+                                                return;
+                                            }
+                                            lastFeedback = fb;
+                                            yields = 0;
+                                            answered++;
+                                            // calling sendAnswerNext directly skips the 3s wrong-answer lockout and slide animation
+                                            study.sendAnswerNext();
+                                            wake();
+                                            return;
+                                        }
+                                        if (!q || study.dontAdvanceQuestion || study.isLoading) {
+                                            yields = 0;
+                                            schedule(50);
+                                            return;
+                                        }
+                                        if (inFlight) return;
+                                        const now = Date.now();
+                                        if (q === lastQuestion && now - sentAt < 1500) {
+                                            retryCommit();
+                                            return;
+                                        }
+                                        const cached = q.correctAnswers?.length ? q.correctAnswers : known.get(key);
+                                        const ans =
+                                            q.qType === "typing"
+                                                ? cached?.[0] ?? q.answers?.[0] ?? "a"
+                                                : q.answers?.find((a) => cached?.some((c) => c == a)) ?? q.answers?.[0];
+                                        if (ans === undefined) {
+                                            schedule(16);
+                                            return;
+                                        }
+                                        lastQuestion = q;
+                                        sentAt = now;
+                                        yields = 0;
+                                        inFlight = true;
+                                        // bypasses the 400ms mount delay on DOM answer buttons
+                                        Promise.resolve(study.sendAnswer(ans)).finally(() => {
+                                            inFlight = false;
+                                            yields = 0;
+                                            wake();
+                                        });
+                                        return;
+                                    }
+
+                                    // During /study B=-1 transitions, skip getStateNode() so we don't BFS + throw on every frame
+                                    if (seenStudy) {
+                                        retryCommit();
+                                        return;
+                                    }
+
+                                    const stateNode = getStateNode();
+                                    const Question = stateNode.state?.question || stateNode.props?.client?.question;
+                                    if (!Question || Question.qType == "typing") {
+                                        schedule(16);
+                                        return;
+                                    }
+                                    if (stateNode.state?.stage == "feedback" || stateNode.state?.feedback) {
+                                        lastQuestion = null;
+                                        document.querySelector("[class*='feedback'], [id*='feedback']")?.firstChild?.click();
+                                        schedule(16);
+                                        return;
+                                    }
+                                    if (Question !== lastQuestion) {
+                                        const index = Question.answers.findIndex((answer) => Question.correctAnswers?.some((c) => c == answer));
+                                        const button = document.querySelectorAll("[class*='answerContainer'], [class*='answerButton']")[index];
+                                        if (button) {
+                                            lastQuestion = Question;
+                                            answered++;
+                                            button.click();
+                                        }
+                                    }
+                                } catch {}
+                                schedule(16);
+                            };
+
+                            const rateTimer = setInterval(() => {
+                                const now = Date.now();
+                                const qps = answered / ((now - lastRateAt) / 1000 || 1);
+                                answered = 0;
+                                lastRateAt = now;
+                                if (this.rateEl) this.rateEl.textContent = `${Number(qps.toFixed(1))}q/s`;
+                            }, 500);
+
+                            this.data = () => {
+                                stopped = true;
+                                clearTimeout(timer);
+                                timer = null;
+                                clearInterval(rateTimer);
+                                channel?.port1.close?.();
+                                noAnimStyle?.remove?.();
+                                if (muteStudyPlay && HTMLMediaElement.prototype.play === muteStudyPlay) HTMLMediaElement.prototype.play = origPlay;
+                            };
+                            wake();
+                        } else {
+                            this.enabled = false;
+                            if (typeof this.data === "function") this.data();
+                            else clearInterval(this.data);
+                            this.data = null;
+                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                        }
+                    },
+                },
+            ],
             global: [
                 {
                     name: "Auto Answer",
@@ -2704,6 +2967,7 @@
                 {
                     name: "10x Enemy XP",
                     description: "Multiplies enemy XP drop value by 10 (stacks if this button is clicked again)",
+                    showCount: true,
                     run: function () {
                         patchEnemySpawn(requireBrawlScene().enemyService.enemies, (e) => (e.val *= 10));
                     },
@@ -4207,33 +4471,6 @@
                     },
                 },
                 {
-                    name: "Enabled Toggle Color",
-                    description: "Changes the color of enabled toggle cheats",
-                    inputs: [
-                        {
-                            type: "string",
-                            name: "Color",
-                        },
-                    ],
-                    run: function (color) {
-                        Settings.setItem("theme.enabledButton", color);
-                    },
-                },
-                {
-                    name: "Disabled Toggle Color",
-                    description: "Changes the color of disabled toggle cheats",
-                    inputs: [
-                        {
-                            type: "string",
-                            name: "Color",
-                        },
-                    ],
-                    run: function (color) {
-                        variables.sheet.cssRules[0].style.setProperty("--disabledButton", color);
-                        Settings.setItem("theme.disabledButton", color);
-                    },
-                },
-                {
                     name: "Text Color",
                     description: "Changes the text color",
                     inputs: [
@@ -4375,6 +4612,7 @@
             }
         }
 
+        addMode("Solo Grind", null, Cheats.solo);
         addMode("Global", "https://media.blooket.com/image/upload/v1661496291/Media/uiTest/Games_Played_2.svg", Cheats.global)();
         addMode("Gold Quest", "https://media.blooket.com/image/upload/v1661496292/Media/uiTest/Gold.svg", Cheats.gold);
         addMode("Crypto Hack", "https://media.blooket.com/image/upload/v1661496293/Media/uiTest/CryptoIcon.svg", Cheats.hack);
