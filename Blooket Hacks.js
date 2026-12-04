@@ -94,7 +94,7 @@
                 };--inputColor: ${Settings.data?.theme?.inputColor || "#7a039d"};--contentBackground: ${Settings.data?.theme?.contentBackground || "rgb(64, 17, 95)"};}`,
             })),
             createElement("style", {
-                innerHTML: `.alertList::-webkit-scrollbar{display:none;}.alertList{-ms-overflow-style: none;scrollbar-width: none;}.contentWrapper::-webkit-scrollbar{display:none;}.contentWrapper{-ms-overflow-style: none;scrollbar-width: none;}.cheatButton{position:relative;display:flex;flex-direction:row;align-items:center;min-height:40px;width:190px;margin:4px 0;padding-left:30px;box-sizing:border-box;cursor:pointer;user-select:none;text-decoration:none;border-top-right-radius:5px;border-bottom-right-radius:5px;background-color:transparent;color:var(--textColor);transition:.2s linear;font-size:20px;font-weight:400;font-family:Nunito;text-decoration-thickness:auto}.cheatButton:hover{background-color:var(--textColor);color:var(--defaultButton)}.cheatInput,select{min-width:200px;padding-block:5px;font-family:Nunito,sans-serif;font-weight:400;font-size:16px;background-color:var(--inputColor);box-shadow:inset 0 6px rgb(0 0 0 / 20%);margin:3px;color:var(--textColor)}.bigButton:hover{filter:brightness(110%);transform:translateY(-2px)}.bigButton:active{transform:translateY(2px)}.cheatList::-webkit-scrollbar{width:10px}.cheatList::-webkit-scrollbar-track{background:var(--cheatList)}.cheatList::-webkit-scrollbar-thumb{background:var(--cheatList);box-shadow: inset -10px 0 rgb(0 0 0 / 20%)}.cheatList::-webkit-scrollbar-thumb:hover{background:var(--cheatList); box-shadow: inset -10px 0 rgb(0 0 0 / 30%); }.scriptButton:hover{filter:brightness(120%)}.scriptButton:active{transform:translateY(2px)}.cheatInput{max-width:200px;border:none;border-radius:7px;caret-color:var(--textColor)}.cheatInput::placeholder{color:var(--textColor)}.cheatInput:focus,select:focus{outline:0}.cheatInput::-webkit-inner-spin-button,.cheatInput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cheatInput[type=number]{-moz-appearance:textfield}select{border:none;border-radius:7px;text-align:center}.scriptButton{align-items: center; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; margin: 10px; padding: 5px 5px 11px; position: relative; width: 250px; font-family: Nunito, sans-serif; font-weight: 400; color: var(--textColor); box-shadow: inset 0 -6px rgb(0 0 0 / 20%); border-radius: 7px; cursor: pointer; transition: filter .25s;}.tooltip::after {content: "";position: absolute;width: 10px;height: 10px;background-color: inherit;top: -5px;left: 50%;margin-left: -6px;transform: rotate(135deg)}.stoneButton{width:250px;min-height:78px;padding:18px 12px 22px;border:2px solid #43433f;border-radius:16px 7px 18px 6px / 9px 17px 8px 16px;background-image:linear-gradient(97deg,transparent 0 18%,rgba(0,0,0,.22) 18% 18.4%,transparent 18.4%),linear-gradient(84deg,transparent 0 39%,rgba(0,0,0,.17) 39% 39.3%,transparent 39.3%),linear-gradient(110deg,transparent 0 63%,rgba(0,0,0,.19) 63% 63.4%,transparent 63.4%),linear-gradient(72deg,transparent 0 77%,rgba(255,255,255,.11) 77% 77.3%,transparent 77.3%),linear-gradient(94deg,transparent 0 88%,rgba(0,0,0,.16) 88% 88.35%,transparent 88.35%),linear-gradient(6deg,transparent 0 44%,rgba(0,0,0,.11) 44% 44.3%,transparent 44.3%),linear-gradient(168deg,transparent 0 71%,rgba(0,0,0,.09) 71% 71.3%,transparent 71.3%),repeating-linear-gradient(117deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),linear-gradient(#8e8e88,#71716b 55%,#5a5a55);box-shadow:inset 0 3px 0 rgba(255,255,255,.20),inset 0 -9px 0 rgba(0,0,0,.36),inset 7px 0 12px rgba(0,0,0,.20),inset -7px 0 12px rgba(0,0,0,.20),0 5px 0 #3d3d39;color:#26261f;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.25),0 -1px 0 rgba(0,0,0,.50);transition:filter .25s,transform .1s}.stoneButton .cheatName{font-size:19px;line-height:1.3}.stoneButton::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(101deg,transparent 0 27%,rgba(0,0,0,.26) 27% 27.5%,transparent 27.5%),linear-gradient(78deg,transparent 0 52%,rgba(0,0,0,.20) 52% 52.4%,transparent 52.4%),linear-gradient(122deg,transparent 0 34%,rgba(255,255,255,.12) 34% 34.3%,transparent 34.3%),linear-gradient(88deg,transparent 0 69%,rgba(0,0,0,.18) 69% 69.3%,transparent 69.3%)}.stoneButton::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='46' viewBox='0 0 250 46'><path transform='translate%280 5%29' fill='%234f8c16' d='M0 0 H250 V21 C244 21 246 33 238 33 C230 33 233 21 226 21 L212 22 C206 22 208 43 198 43 C188 43 191 22 184 22 L170 20 C164 20 166 30 158 30 C150 30 153 20 146 20 L128 23 C122 23 124 41 114 41 C104 41 107 23 100 23 L84 21 C78 21 80 32 72 32 C64 32 67 21 60 21 L44 24 C38 24 40 45 30 45 C20 45 23 24 16 24 L0 19 Z'/><path fill='%2379c421' fill-rule='evenodd' d='M0 0 H250 V21 C244 21 246 33 238 33 C230 33 233 21 226 21 L212 22 C206 22 208 43 198 43 C188 43 191 22 184 22 L170 20 C164 20 166 30 158 30 C150 30 153 20 146 20 L128 23 C122 23 124 41 114 41 C104 41 107 23 100 23 L84 21 C78 21 80 32 72 32 C64 32 67 21 60 21 L44 24 C38 24 40 45 30 45 C20 45 23 24 16 24 L0 19 ZM34 11a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM93 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM146.5 12a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0ZM202.5 9a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0ZM63.5 15a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0Z'/></svg>"),linear-gradient(96deg,transparent 0 43%,rgba(0,0,0,.46) 43% 43.9%,rgba(255,255,255,.10) 43.9% 44.3%,transparent 44.3%),linear-gradient(129deg,transparent 0 55%,rgba(0,0,0,.36) 55% 55.7%,transparent 55.7%),linear-gradient(64deg,transparent 0 37%,rgba(0,0,0,.32) 37% 37.6%,transparent 37.6%),linear-gradient(85deg,transparent 0 74%,rgba(0,0,0,.40) 74% 74.8%,rgba(255,255,255,.08) 74.8% 75.1%,transparent 75.1%),linear-gradient(142deg,transparent 0 66%,rgba(0,0,0,.28) 66% 66.6%,transparent 66.6%),linear-gradient(112deg,transparent 0 21%,rgba(0,0,0,.30) 21% 21.6%,transparent 21.6%);background-repeat:no-repeat;background-position:top left}.stoneButton:hover{filter:brightness(107%)}.stoneButton:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.15),inset 0 -4px 0 rgba(0,0,0,.40),0 1px 0 #3d3d39}`,
+                innerHTML: `.alertList::-webkit-scrollbar{display:none;}.alertList{-ms-overflow-style: none;scrollbar-width: none;}.contentWrapper::-webkit-scrollbar{display:none;}.contentWrapper{-ms-overflow-style: none;scrollbar-width: none;}.cheatButton,.cheatButton *{font-family:"Chakra Petch",sans-serif!important}.cheatButton{position:relative;display:flex;flex-direction:row;align-items:center;min-height:40px;width:190px;margin:4px 0;padding-left:30px;box-sizing:border-box;cursor:pointer;user-select:none;text-decoration:none;border-top-right-radius:5px;border-bottom-right-radius:5px;background-color:transparent;color:var(--textColor);transition:.2s linear;font-size:20px;font-weight:400;font-family:"Chakra Petch",sans-serif;text-decoration-thickness:auto}.cheatButton:hover{background-color:var(--textColor);color:var(--defaultButton)}.cheatInput,select{min-width:200px;padding-block:5px;font-family:Nunito,sans-serif;font-weight:400;font-size:16px;background-color:var(--inputColor);box-shadow:inset 0 6px rgb(0 0 0 / 20%);margin:3px;color:var(--textColor)}.bigButton:hover{filter:brightness(110%);transform:translateY(-2px)}.bigButton:active{transform:translateY(2px)}.cheatList::-webkit-scrollbar{width:10px}.cheatList::-webkit-scrollbar-track{background:var(--cheatList)}.cheatList::-webkit-scrollbar-thumb{background:var(--cheatList);box-shadow: inset -10px 0 rgb(0 0 0 / 20%)}.cheatList::-webkit-scrollbar-thumb:hover{background:var(--cheatList); box-shadow: inset -10px 0 rgb(0 0 0 / 30%); }.scriptButton:hover{filter:brightness(120%)}.scriptButton:active{transform:translateY(2px)}.cheatInput{max-width:200px;border:none;border-radius:7px;caret-color:var(--textColor)}.cheatInput::placeholder{color:var(--textColor)}.cheatInput:focus,select:focus{outline:0}.cheatInput::-webkit-inner-spin-button,.cheatInput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cheatInput[type=number]{-moz-appearance:textfield}select{border:none;border-radius:7px;text-align:center}.scriptButton{align-items: center; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; margin: 10px; padding: 5px 5px 11px; position: relative; width: 250px; font-family: Nunito, sans-serif; font-weight: 400; color: var(--textColor); box-shadow: inset 0 -6px rgb(0 0 0 / 20%); border-radius: 7px; cursor: pointer; transition: filter .25s;}.tooltip::after {content: "";position: absolute;width: 10px;height: 10px;background-color: inherit;top: -5px;left: 50%;margin-left: -6px;transform: rotate(135deg)}.stoneButton{width:250px;min-height:78px;padding:18px 12px 22px;border:2px solid #43433f;border-radius:16px 7px 18px 6px / 9px 17px 8px 16px;background-image:linear-gradient(97deg,transparent 0 18%,rgba(0,0,0,.22) 18% 18.4%,transparent 18.4%),linear-gradient(84deg,transparent 0 39%,rgba(0,0,0,.17) 39% 39.3%,transparent 39.3%),linear-gradient(110deg,transparent 0 63%,rgba(0,0,0,.19) 63% 63.4%,transparent 63.4%),linear-gradient(72deg,transparent 0 77%,rgba(255,255,255,.11) 77% 77.3%,transparent 77.3%),linear-gradient(94deg,transparent 0 88%,rgba(0,0,0,.16) 88% 88.35%,transparent 88.35%),linear-gradient(6deg,transparent 0 44%,rgba(0,0,0,.11) 44% 44.3%,transparent 44.3%),linear-gradient(168deg,transparent 0 71%,rgba(0,0,0,.09) 71% 71.3%,transparent 71.3%),repeating-linear-gradient(117deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),linear-gradient(#8e8e88,#71716b 55%,#5a5a55);box-shadow:inset 0 3px 0 rgba(255,255,255,.20),inset 0 -9px 0 rgba(0,0,0,.36),inset 7px 0 12px rgba(0,0,0,.20),inset -7px 0 12px rgba(0,0,0,.20),0 5px 0 #3d3d39;color:#26261f;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.25),0 -1px 0 rgba(0,0,0,.50);transition:filter .25s,transform .1s}.stoneButton .cheatName{font-size:19px;line-height:1.3}.stoneButton::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(101deg,transparent 0 27%,rgba(0,0,0,.26) 27% 27.5%,transparent 27.5%),linear-gradient(78deg,transparent 0 52%,rgba(0,0,0,.20) 52% 52.4%,transparent 52.4%),linear-gradient(122deg,transparent 0 34%,rgba(255,255,255,.12) 34% 34.3%,transparent 34.3%),linear-gradient(88deg,transparent 0 69%,rgba(0,0,0,.18) 69% 69.3%,transparent 69.3%)}.stoneButton::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='46' viewBox='0 0 250 46'><path transform='translate%280 5%29' fill='%234f8c16' d='M0 0 H250 V21 C244 21 246 33 238 33 C230 33 233 21 226 21 L212 22 C206 22 208 43 198 43 C188 43 191 22 184 22 L170 20 C164 20 166 30 158 30 C150 30 153 20 146 20 L128 23 C122 23 124 41 114 41 C104 41 107 23 100 23 L84 21 C78 21 80 32 72 32 C64 32 67 21 60 21 L44 24 C38 24 40 45 30 45 C20 45 23 24 16 24 L0 19 Z'/><path fill='%2379c421' fill-rule='evenodd' d='M0 0 H250 V21 C244 21 246 33 238 33 C230 33 233 21 226 21 L212 22 C206 22 208 43 198 43 C188 43 191 22 184 22 L170 20 C164 20 166 30 158 30 C150 30 153 20 146 20 L128 23 C122 23 124 41 114 41 C104 41 107 23 100 23 L84 21 C78 21 80 32 72 32 C64 32 67 21 60 21 L44 24 C38 24 40 45 30 45 C20 45 23 24 16 24 L0 19 ZM34 11a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM93 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM146.5 12a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0ZM202.5 9a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0ZM63.5 15a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0Z'/></svg>"),linear-gradient(96deg,transparent 0 43%,rgba(0,0,0,.46) 43% 43.9%,rgba(255,255,255,.10) 43.9% 44.3%,transparent 44.3%),linear-gradient(129deg,transparent 0 55%,rgba(0,0,0,.36) 55% 55.7%,transparent 55.7%),linear-gradient(64deg,transparent 0 37%,rgba(0,0,0,.32) 37% 37.6%,transparent 37.6%),linear-gradient(85deg,transparent 0 74%,rgba(0,0,0,.40) 74% 74.8%,rgba(255,255,255,.08) 74.8% 75.1%,transparent 75.1%),linear-gradient(142deg,transparent 0 66%,rgba(0,0,0,.28) 66% 66.6%,transparent 66.6%),linear-gradient(112deg,transparent 0 21%,rgba(0,0,0,.30) 21% 21.6%,transparent 21.6%);background-repeat:no-repeat;background-position:top left}.stoneButton:hover{filter:brightness(107%)}.stoneButton:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.15),inset 0 -4px 0 rgba(0,0,0,.40),0 1px 0 #3d3d39}`,
             }),
             (gui = createElement(
                 "div",
@@ -379,6 +379,7 @@
                             },
                         },
                         (tooltip = createElement("div", {
+                            id: "cheatTooltip",
                             className: "tooltip",
                             style: {
                                 position: "absolute",
@@ -393,11 +394,12 @@
                                 display: "flex",
                                 justifyContent: "center",
                                 alignItems: "center",
-                                padding: "5px",
+                                padding: "8px 12px",
                                 paddingInline: "15px",
                                 pointerEvents: "none",
                                 opacity: "0",
                                 textAlign: "center",
+                                lineHeight: "1.4",
                             },
                             innerText: "description",
                         })),
@@ -466,6 +468,10 @@
 
         document.body.appendChild(guiWrapper);
 
+        const fontStyle = document.createElement("style");
+        fontStyle.textContent = ".cheatButton, .cheatButton *, #cheatTooltip { font-family: Arial, sans-serif !important; }";
+        guiWrapper.append(fontStyle);
+
         if (guiWrapper.querySelector("i")?.clientHeight == 0) {
             const link = document.createElement("link");
             link.rel = "stylesheet";
@@ -482,21 +488,48 @@
             cheatContainer.appendChild(button);
             return button.onclick;
         }
+        // toggles are always green on / red off; themes only color the non-toggle buttons
+        const toggleColors = { on: "#47A547", off: "#A02626" };
         async function setCheats(mode, scripts, nameOnly) {
             cheats.innerHTML = "";
             headerText.firstChild.innerText = `${mode}${nameOnly ? "" : " Cheats"}`;
             cheats.append(headerText);
 
             for (let i = 0; i < scripts.length; i++) {
-                let { name, description, type, inputs, enabled, run, element, buttonClass } = scripts[i];
+                let { name, description, type, inputs, enabled, run, element, buttonClass, showCount, showRate } = scripts[i];
                 let toggle = type == "toggle";
                 if (!element) {
+                    // black pill to the left of the button showing how many times it was clicked
+                    const counter = showCount
+                        ? createElement("div", {
+                              style: { background: "black", color: "white", borderRadius: "7px", padding: "6px 10px", margin: "10px 0", fontSize: "18px", textAlign: "center", minWidth: "20px" },
+                              textContent: String(scripts[i].count || 0),
+                          })
+                        : null;
+                    const rateBadge = showRate
+                        ? (scripts[i].rateEl = createElement("div", {
+                              style: {
+                                  background: "black",
+                                  color: "white",
+                                  borderRadius: "7px",
+                                  padding: "6px 10px",
+                                  margin: "10px 0",
+                                  fontSize: "18px",
+                                  textAlign: "center",
+                                  minWidth: "68px",
+                                  whiteSpace: "nowrap",
+                                  fontVariantNumeric: "tabular-nums",
+                                  contain: "layout paint",
+                              },
+                              textContent: "0q/s",
+                          }))
+                        : null;
                     const button = createElement(
                         "div",
                         {
                             className: buttonClass ? `scriptButton ${buttonClass}` : "scriptButton",
                             // a cheat with its own class paints its own background; an inline one would win over it
-                            style: buttonClass ? {} : { background: toggle ? (enabled ? "var(--enabledButton)" : "var(--disabledButton)") : "var(--defaultButton)" },
+                            style: buttonClass ? {} : { background: toggle ? (enabled ? toggleColors.on : toggleColors.off) : "var(--defaultButton)" },
                         },
                         createElement("div", {
                             className: "cheatName",
@@ -511,7 +544,8 @@
                             this,
                             args.map((c) => (c.type == "number" ? parseInt("0" + c.value) : c.nodeName == "SELECT" ? JSON.parse(c.value) : c.data || c.value))
                         );
-                        if (toggle) button.style.background = this.enabled ? "var(--enabledButton)" : "var(--disabledButton)";
+                        if (toggle) button.style.background = this.enabled ? toggleColors.on : toggleColors.off;
+                        if (counter) counter.textContent = this.count = (this.count || 0) + 1;
                     }.bind(scripts[i]);
                     if (inputs?.length)
                         for (let i = 0; i < inputs.length; i++) {
@@ -563,7 +597,8 @@
                                 button.appendChild(input);
                             }
                         }
-                    scripts[i].element = button;
+                    // display:contents lets the counter/rate badge sit beside the button in the list's flex layout without a wrapper box
+                    scripts[i].element = counter || rateBadge ? createElement("div", { style: { display: "contents" } }, ...[counter, button, rateBadge].filter(Boolean)) : button;
                 }
                 cheats.appendChild(scripts[i].element);
             }
@@ -1477,6 +1512,240 @@
         }
 
         const Cheats = {
+            solo: [
+                {
+                    name: "Start Farming",
+                    description: "Answers every question correctly and skips straight past the feedback delay",
+                    type: "toggle",
+                    showRate: true,
+                    enabled: false,
+                    data: null,
+                    run: function () {
+                        if (!this.enabled) {
+                            this.enabled = true;
+                            // /study strips correctAnswers until submit; cache them per set+question for repeats
+                            const known = new Map();
+                            let lastQuestion = null;
+                            let lastFeedback = null;
+                            let sentAt = 0;
+                            let inFlight = false;
+                            let answered = 0;
+                            let lastRateAt = Date.now();
+                            let seenStudy = false;
+                            let studyHost = null;
+                            let stopped = false;
+                            let timer = null;
+                            let yields = 0;
+                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                            const noAnimStyle = document.createElement?.("style");
+                            if (noAnimStyle) {
+                                noAnimStyle.textContent =
+                                    "#app, #app * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; } " +
+                                    "#app [class*='questionWrapper'] > canvas { display: none !important; }";
+                                (document.head || document.documentElement)?.appendChild(noAnimStyle);
+                            }
+                            const origPlay = typeof HTMLMediaElement === "function" ? HTMLMediaElement.prototype.play : null;
+                            const muteStudyPlay = origPlay
+                                ? function () {
+                                      if (this.src && /correctSound|incorrectSound/.test(this.src)) return Promise.resolve();
+                                      return origPlay.apply(this, arguments);
+                                  }
+                                : null;
+                            if (muteStudyPlay) HTMLMediaElement.prototype.play = muteStudyPlay;
+
+                            const isStudy = (f) => f?.memoizedProps?.sendAnswerNext && Array.isArray(f.memoizedProps?.questions);
+                            const findInSubtree = (root, limit = 16) => {
+                                const stack = [root];
+                                for (let n = 0; stack.length && n < limit; n++) {
+                                    const f = stack.pop();
+                                    if (isStudy(f)) return f;
+                                    if (f.sibling) stack.push(f.sibling);
+                                    if (f.child) stack.push(f.child);
+                                }
+                                return null;
+                            };
+                            const cacheHost = (studyFiber) => {
+                                let p = studyFiber.return;
+                                while (p && (!p.stateNode || p.stateNode.nodeType !== 1 || p.memoizedProps?.className?.includes?.("blocker"))) p = p.return;
+                                if (p?.stateNode?.nodeType === 1) studyHost = p.stateNode;
+                            };
+                            const findStudy = () => {
+                                // Fast path: read live React fiber directly from cached mounted parent host (0 DOM queries, 0 BFS)
+                                if (studyHost && studyHost.isConnected !== false) {
+                                    const hostFiber = getFiber(studyHost);
+                                    const hit = hostFiber?.child ? findInSubtree(hostFiber.child) : null;
+                                    if (hit || seenStudy) return hit;
+                                } else if (studyHost) {
+                                    studyHost = null;
+                                    seenStudy = false;
+                                }
+                                const el = document.querySelector("[class*='answerButton'], [class*='answerContainer'], [class*='typingAnswerWrapper'], [class*='feedbackContainer']");
+                                if (el) {
+                                    for (let f = getFiber(el); f; f = f.return) {
+                                        if (isStudy(f)) {
+                                            cacheHost(f);
+                                            return f;
+                                        }
+                                    }
+                                    return null;
+                                }
+                                const root = getRootFiber();
+                                if (!root) return null;
+                                const queue = [root];
+                                while (queue.length) {
+                                    const f = queue.shift();
+                                    if (isStudy(f)) {
+                                        cacheHost(f);
+                                        return f;
+                                    }
+                                    for (let c = f.child; c; c = c.sibling) queue.push(c);
+                                }
+                                return null;
+                            };
+
+                            const schedule = (ms) => {
+                                if (stopped || timer) return;
+                                timer = setTimeout(() => {
+                                    timer = null;
+                                    tick();
+                                }, ms);
+                            };
+                            const channel = typeof MessageChannel === "function" ? new MessageChannel() : null;
+                            if (channel) channel.port1.onmessage = () => tick();
+                            const wake = () => {
+                                if (stopped) return;
+                                if (channel) channel.port2.postMessage(null);
+                                else schedule(0);
+                            };
+                            // Allow a few zero-clamp MessageChannel turns for React to commit before falling back to setTimeout
+                            const retryCommit = (fallbackMs = 4) => {
+                                if (++yields <= 4) wake();
+                                else schedule(fallbackMs);
+                            };
+
+                            const tick = () => {
+                                if (stopped || !this.enabled) return;
+                                try {
+                                    const studyFiber = findStudy();
+                                    if (studyFiber) {
+                                        seenStudy = true;
+                                        const study = studyFiber.memoizedProps;
+                                        const q = study.questions?.[study.currentIndex];
+                                        const fb = study.feedbacks?.[study.currentIndex];
+                                        let setId = "";
+                                        for (let p = studyFiber.return; p; p = p.return) {
+                                            if (p.memoizedProps?.basicGameInfo) {
+                                                setId = p.memoizedProps.basicGameInfo.questionSetId || "";
+                                                break;
+                                            }
+                                        }
+                                        const key = `${setId}:${q?.number ?? q?.text ?? ""}`;
+                                        if (fb) {
+                                            if (q && fb.correctAnswers?.length) known.set(key, fb.correctAnswers);
+                                            if (fb === lastFeedback) {
+                                                retryCommit();
+                                                return;
+                                            }
+                                            lastFeedback = fb;
+                                            yields = 0;
+                                            answered++;
+                                            // calling sendAnswerNext directly skips the 3s wrong-answer lockout and slide animation
+                                            study.sendAnswerNext();
+                                            wake();
+                                            return;
+                                        }
+                                        if (!q || study.dontAdvanceQuestion || study.isLoading) {
+                                            yields = 0;
+                                            schedule(50);
+                                            return;
+                                        }
+                                        if (inFlight) return;
+                                        const now = Date.now();
+                                        if (q === lastQuestion && now - sentAt < 1500) {
+                                            retryCommit();
+                                            return;
+                                        }
+                                        const cached = q.correctAnswers?.length ? q.correctAnswers : known.get(key);
+                                        const ans =
+                                            q.qType === "typing"
+                                                ? cached?.[0] ?? q.answers?.[0] ?? "a"
+                                                : q.answers?.find((a) => cached?.some((c) => c == a)) ?? q.answers?.[0];
+                                        if (ans === undefined) {
+                                            schedule(16);
+                                            return;
+                                        }
+                                        lastQuestion = q;
+                                        sentAt = now;
+                                        yields = 0;
+                                        inFlight = true;
+                                        // bypasses the 400ms mount delay on DOM answer buttons
+                                        Promise.resolve(study.sendAnswer(ans)).finally(() => {
+                                            inFlight = false;
+                                            yields = 0;
+                                            wake();
+                                        });
+                                        return;
+                                    }
+
+                                    // During /study B=-1 transitions, skip getStateNode() so we don't BFS + throw on every frame
+                                    if (seenStudy) {
+                                        retryCommit();
+                                        return;
+                                    }
+
+                                    const stateNode = getStateNode();
+                                    const Question = stateNode.state?.question || stateNode.props?.client?.question;
+                                    if (!Question || Question.qType == "typing") {
+                                        schedule(16);
+                                        return;
+                                    }
+                                    if (stateNode.state?.stage == "feedback" || stateNode.state?.feedback) {
+                                        lastQuestion = null;
+                                        document.querySelector("[class*='feedback'], [id*='feedback']")?.firstChild?.click();
+                                        schedule(16);
+                                        return;
+                                    }
+                                    if (Question !== lastQuestion) {
+                                        const index = Question.answers.findIndex((answer) => Question.correctAnswers?.some((c) => c == answer));
+                                        const button = document.querySelectorAll("[class*='answerContainer'], [class*='answerButton']")[index];
+                                        if (button) {
+                                            lastQuestion = Question;
+                                            answered++;
+                                            button.click();
+                                        }
+                                    }
+                                } catch {}
+                                schedule(16);
+                            };
+
+                            const rateTimer = setInterval(() => {
+                                const now = Date.now();
+                                const qps = answered / ((now - lastRateAt) / 1000 || 1);
+                                answered = 0;
+                                lastRateAt = now;
+                                if (this.rateEl) this.rateEl.textContent = `${Number(qps.toFixed(1))}q/s`;
+                            }, 500);
+
+                            this.data = () => {
+                                stopped = true;
+                                clearTimeout(timer);
+                                timer = null;
+                                clearInterval(rateTimer);
+                                channel?.port1.close?.();
+                                noAnimStyle?.remove?.();
+                                if (muteStudyPlay && HTMLMediaElement.prototype.play === muteStudyPlay) HTMLMediaElement.prototype.play = origPlay;
+                            };
+                            wake();
+                        } else {
+                            this.enabled = false;
+                            if (typeof this.data === "function") this.data();
+                            else clearInterval(this.data);
+                            this.data = null;
+                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                        }
+                    },
+                },
+            ],
             global: [
                 {
                     name: "Auto Answer",
@@ -2698,6 +2967,7 @@
                 {
                     name: "10x Enemy XP",
                     description: "Multiplies enemy XP drop value by 10 (stacks if this button is clicked again)",
+                    showCount: true,
                     run: function () {
                         patchEnemySpawn(requireBrawlScene().enemyService.enemies, (e) => (e.val *= 10));
                     },
@@ -4201,33 +4471,6 @@
                     },
                 },
                 {
-                    name: "Enabled Toggle Color",
-                    description: "Changes the color of enabled toggle cheats",
-                    inputs: [
-                        {
-                            type: "string",
-                            name: "Color",
-                        },
-                    ],
-                    run: function (color) {
-                        Settings.setItem("theme.enabledButton", color);
-                    },
-                },
-                {
-                    name: "Disabled Toggle Color",
-                    description: "Changes the color of disabled toggle cheats",
-                    inputs: [
-                        {
-                            type: "string",
-                            name: "Color",
-                        },
-                    ],
-                    run: function (color) {
-                        variables.sheet.cssRules[0].style.setProperty("--disabledButton", color);
-                        Settings.setItem("theme.disabledButton", color);
-                    },
-                },
-                {
                     name: "Text Color",
                     description: "Changes the text color",
                     inputs: [
@@ -4369,6 +4612,7 @@
             }
         }
 
+        addMode("Solo Grind", null, Cheats.solo);
         addMode("Global", "https://media.blooket.com/image/upload/v1661496291/Media/uiTest/Games_Played_2.svg", Cheats.global)();
         addMode("Gold Quest", "https://media.blooket.com/image/upload/v1661496292/Media/uiTest/Gold.svg", Cheats.gold);
         addMode("Crypto Hack", "https://media.blooket.com/image/upload/v1661496293/Media/uiTest/CryptoIcon.svg", Cheats.hack);
@@ -4438,26 +4682,25 @@
             for (const category in Cheats) for (const cheat of Cheats[category]) if (cheat.enabled) cheat.run();
             window.removeEventListener("keydown", keydown);
         }
-        let last;
         guiWrapper.addEventListener("mousemove", (e) => {
-            if (e.target.className != "cheatName" && e.target.className != "scriptButton") {
+            if (!e.target.classList.contains("cheatName") && !e.target.classList.contains("scriptButton")) {
                 if (tooltip.style.opacity != "0") {
                     tooltip.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 200 });
                     tooltip.style.opacity = "0";
                 }
                 return;
             }
-            const target = e.target.className == "scriptButton" ? e.target : e.target.parentElement;
-            if (tooltip.innerText == target.dataset.description && tooltip.style.opacity == "0.9") return;
+            const target = e.target.classList.contains("scriptButton") ? e.target : e.target.parentElement;
             const button = target.getBoundingClientRect();
-            const parent = target.offsetParent.getBoundingClientRect();
+            const parent = tooltip.offsetParent.getBoundingClientRect();
+            const scale = guiWrapper.getBoundingClientRect().width / guiWrapper.offsetWidth;
             tooltip.innerText = target.dataset.description;
             if (tooltip.style.opacity == "0") {
                 tooltip.animate([{ opacity: 0 }, { opacity: 0.9 }], { duration: 200 });
                 tooltip.style.opacity = "0.9";
             }
-            tooltip.style.left = button.x - parent.x + (button.width - tooltip.clientWidth) / 2 + "px";
-            tooltip.style.top = button.y - parent.y + button.height + "px";
+            tooltip.style.left = (button.left - parent.left + button.width / 2) / scale - tooltip.offsetWidth / 2 + "px";
+            tooltip.style.top = (button.bottom - parent.top) / scale + 8 + "px";
         });
         function keydown(e) {
             let hideKey = Settings.data.hide || { ctrl: true, key: "e" };
