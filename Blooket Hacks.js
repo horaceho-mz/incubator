@@ -506,22 +506,29 @@
                               textContent: String(scripts[i].count || 0),
                           })
                         : null;
+                    const rateStyle = {
+                        background: "black",
+                        color: "white",
+                        borderRadius: "7px",
+                        padding: "6px 10px",
+                        margin: "10px 0",
+                        fontSize: "18px",
+                        textAlign: "center",
+                        minWidth: "82px",
+                        whiteSpace: "nowrap",
+                        fontVariantNumeric: "tabular-nums",
+                        contain: "layout paint",
+                    };
                     const rateBadge = showRate
                         ? (scripts[i].rateEl = createElement("div", {
-                              style: {
-                                  background: "black",
-                                  color: "white",
-                                  borderRadius: "7px",
-                                  padding: "6px 10px",
-                                  margin: "10px 0",
-                                  fontSize: "18px",
-                                  textAlign: "center",
-                                  minWidth: "68px",
-                                  whiteSpace: "nowrap",
-                                  fontVariantNumeric: "tabular-nums",
-                                  contain: "layout paint",
-                              },
-                              textContent: "0q/s",
+                              style: rateStyle,
+                              textContent: "0.00q/s",
+                          }))
+                        : null;
+                    const avgBadge = showRate
+                        ? (scripts[i].avgEl = createElement("div", {
+                              style: { ...rateStyle, background: "white", color: "black", minWidth: "126px" },
+                              textContent: "Avg. 0.00 q/s",
                           }))
                         : null;
                     const button = createElement(
@@ -597,8 +604,8 @@
                                 button.appendChild(input);
                             }
                         }
-                    // display:contents lets the counter/rate badge sit beside the button in the list's flex layout without a wrapper box
-                    scripts[i].element = counter || rateBadge ? createElement("div", { style: { display: "contents" } }, ...[counter, button, rateBadge].filter(Boolean)) : button;
+                    // display:contents lets the counter/rate badges sit beside the button in the list's flex layout without a wrapper box
+                    scripts[i].element = counter || rateBadge ? createElement("div", { style: { display: "contents" } }, ...[counter, button, rateBadge, avgBadge].filter(Boolean)) : button;
                 }
                 cheats.appendChild(scripts[i].element);
             }
@@ -1530,18 +1537,24 @@
                             let sentAt = 0;
                             let inFlight = false;
                             let answered = 0;
+                            let totalAnswered = 0;
                             let lastRateAt = Date.now();
+                            const startedAt = lastRateAt;
                             let seenStudy = false;
                             let studyHost = null;
                             let stopped = false;
                             let timer = null;
                             let yields = 0;
-                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                            if (this.rateEl) this.rateEl.textContent = "0.00q/s";
+                            if (this.avgEl) this.avgEl.textContent = "Avg. 0.00 q/s";
                             const noAnimStyle = document.createElement?.("style");
                             if (noAnimStyle) {
                                 noAnimStyle.textContent =
-                                    "#app, #app * { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; } " +
-                                    "#app [class*='questionWrapper'] > canvas { display: none !important; }";
+                                    "#app, #app *, #root, #root *, [class*='QuestionsWrapper'], [class*='QuestionsWrapper'] *, [class*='questionWrapper'], [class*='questionWrapper'] * { " +
+                                    "animation: none !important; animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; transition-duration: 0s !important; } " +
+                                    "[class*='questionWrapper'][class*='slideOut'], [class*='questionWrapper']:has([class*='feedbackContainer'], [class*='goNext']), " +
+                                    "[class*='questionWrapper']:has(~ [class*='questionWrapper']), [class*='QuestionsWrapper_blocker'] > *, " +
+                                    "[class*='feedbackContainer'], [class*='questionWrapper'] > canvas { display: none !important; }";
                                 (document.head || document.documentElement)?.appendChild(noAnimStyle);
                             }
                             const origPlay = typeof HTMLMediaElement === "function" ? HTMLMediaElement.prototype.play : null;
@@ -1654,9 +1667,13 @@
                                             wake();
                                             return;
                                         }
-                                        if (!q || study.dontAdvanceQuestion || study.isLoading) {
+                                        if (study.dontAdvanceQuestion || study.isLoading) {
                                             yields = 0;
-                                            schedule(50);
+                                            schedule(20);
+                                            return;
+                                        }
+                                        if (!q) {
+                                            retryCommit();
                                             return;
                                         }
                                         if (inFlight) return;
@@ -1720,11 +1737,14 @@
 
                             const rateTimer = setInterval(() => {
                                 const now = Date.now();
+                                totalAnswered += answered;
                                 const qps = answered / ((now - lastRateAt) / 1000 || 1);
+                                const avgQps = totalAnswered / ((now - startedAt) / 1000 || 1);
                                 answered = 0;
                                 lastRateAt = now;
-                                if (this.rateEl) this.rateEl.textContent = `${Number(qps.toFixed(1))}q/s`;
-                            }, 500);
+                                if (this.rateEl) this.rateEl.textContent = `${qps.toFixed(2)}q/s`;
+                                if (this.avgEl) this.avgEl.textContent = `Avg. ${avgQps.toFixed(2)} q/s`;
+                            }, 250);
 
                             this.data = () => {
                                 stopped = true;
@@ -1741,7 +1761,8 @@
                             if (typeof this.data === "function") this.data();
                             else clearInterval(this.data);
                             this.data = null;
-                            if (this.rateEl) this.rateEl.textContent = "0q/s";
+                            if (this.rateEl) this.rateEl.textContent = "0.00q/s";
+                            if (this.avgEl) this.avgEl.textContent = "Avg. 0.00 q/s";
                         }
                     },
                 },

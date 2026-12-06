@@ -64,6 +64,7 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
     let nowMs = 1000;
     let queryCalls = 0;
     let mediaPlays = 0;
+    const tickDelays = [];
     const headNodes = [];
     const origPlay = function () { mediaPlays++; return "played"; };
     function MockMedia() {}
@@ -95,7 +96,7 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
             },
             querySelectorAll: () => [],
         },
-        setTimeout: (fn) => (tickQueue.push(fn), tickQueue.length),
+        setTimeout: (fn, ms) => (tickDelays.push(ms), tickQueue.push(fn), tickQueue.length),
         clearTimeout: () => { tickQueue = []; },
         setInterval: (fn) => ((rateTick = fn), 1),
         clearInterval: () => (rateTick = null),
@@ -107,9 +108,10 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
     const cheat = CheatsStudy.solo[0];
     assert.equal(cheat.name, "Start Farming");
     assert.equal(cheat.showRate, true);
-    cheat.rateEl = { textContent: "0q/s" };
+    cheat.rateEl = { textContent: "0.00q/s" };
+    cheat.avgEl = { textContent: "Avg. 0.00 q/s" };
 
-    // Verify setCheats places a black/white rate badge to the right of the button with fixed layout containment
+    // Verify setCheats places black/white rate and avg badges to the right of the button with fixed layout containment
     const setCheatsStart = source.indexOf("const toggleColors =");
     const setCheatsEnd = source.indexOf("        let i = document.createElement(\"iframe\");", setCheatsStart);
     assert.ok(setCheatsStart !== -1 && setCheatsEnd !== -1);
@@ -130,17 +132,27 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
     const uiItem = { name: "Start Farming", description: "desc", type: "toggle", showRate: true, enabled: false, run() {} };
     await setCheatsFn("Solo Grind", [uiItem]);
     assert.equal(uiItem.element.style.display, "contents");
-    assert.equal(uiItem.element.children.length, 2);
+    assert.equal(uiItem.element.children.length, 3);
     assert.equal(uiItem.element.children[0].className, "scriptButton");
     assert.equal(uiItem.element.children[1], uiItem.rateEl);
+    assert.equal(uiItem.element.children[2], uiItem.avgEl);
     assert.equal(uiItem.rateEl.style.background, "black");
     assert.equal(uiItem.rateEl.style.color, "white");
     assert.equal(uiItem.rateEl.style.contain, "layout paint");
-    assert.equal(uiItem.rateEl.textContent, "0q/s");
+    assert.equal(uiItem.rateEl.textContent, "0.00q/s");
+    assert.equal(uiItem.avgEl.style.background, "white");
+    assert.equal(uiItem.avgEl.style.color, "black");
+    assert.equal(uiItem.avgEl.style.contain, "layout paint");
+    assert.equal(uiItem.avgEl.textContent, "Avg. 0.00 q/s");
 
     cheat.run();
     assert.equal(headNodes.length, 1);
     assert.ok(headNodes[0].textContent.includes("animation-duration: 0s"));
+    assert.ok(headNodes[0].textContent.includes("#root"));
+    assert.ok(headNodes[0].textContent.includes("[class*='questionWrapper'][class*='slideOut']"));
+    assert.ok(headNodes[0].textContent.includes("[class*='questionWrapper']:has([class*='feedbackContainer'], [class*='goNext'])"));
+    assert.ok(headNodes[0].textContent.includes("[class*='questionWrapper']:has(~ [class*='questionWrapper'])"));
+    assert.ok(headNodes[0].textContent.includes("[class*='QuestionsWrapper_blocker'] > *"));
     // Study sfx muted while active, unrelated media still plays
     MockMedia.prototype.play.call({ src: "/sounds/correctSound.mp3" });
     assert.equal(mediaPlays, 0);
@@ -171,6 +183,14 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
     assert.equal(queryCalls, 1);
     oFiber.child = studyFiber;
 
+    // Simulate mounted !q frame (currentIndex: -1): must retry immediately (0ms), never sleep 50ms
+    tickDelays.length = 0;
+    const prevIdx = studyFiber.memoizedProps.currentIndex;
+    studyFiber.memoizedProps = { ...studyFiber.memoizedProps, currentIndex: -1 };
+    flushTicks();
+    assert.ok(!tickDelays.includes(50), `Expected no 50ms sleep on !q, got ${tickDelays}`);
+    studyFiber.memoizedProps = { ...studyFiber.memoizedProps, currentIndex: prevIdx };
+
     // Answers q2, resolves with correctAnswers: ["4"], advances to q1Repeat
     flushTicks();
     assert.deepEqual(sent, ["a", "3"]);
@@ -182,25 +202,28 @@ assert.ok(helperStart !== -1 && helperEnd !== -1 && start !== -1 && end !== -1);
     assert.equal(studyFiber.memoizedProps.currentIndex, 2);
     assert.equal(queryCalls, 1);
 
-    // Before 0.5s rate timer fires, badge stays 0q/s; at +500ms with 2 answered -> 4q/s
-    assert.equal(cheat.rateEl.textContent, "0q/s");
-    nowMs = 1500;
+    // Before 0.25s rate timer fires, badges stay 0.00; at +250ms with 2 answered -> 8.00q/s, Avg. 8.00 q/s
+    assert.equal(cheat.rateEl.textContent, "0.00q/s");
+    assert.equal(cheat.avgEl.textContent, "Avg. 0.00 q/s");
+    nowMs = 1250;
     rateTick();
-    assert.equal(cheat.rateEl.textContent, "4q/s");
+    assert.equal(cheat.rateEl.textContent, "8.00q/s");
+    assert.equal(cheat.avgEl.textContent, "Avg. 8.00 q/s");
 
     // On repeat of question #8 (even with shuffled answers), picks cached "c" on first try
     flushTicks();
     assert.deepEqual(sent, ["a", "3", "c"]);
 
-    // After another 0.5s with 0 new answers -> updates to 0q/s
-    nowMs = 2000;
+    // After another 0.25s (500ms total) with 0 new answers -> instant 0.00q/s, cumulative Avg. 4.00 q/s
+    nowMs = 1500;
     rateTick();
-    assert.equal(cheat.rateEl.textContent, "0q/s");
+    assert.equal(cheat.rateEl.textContent, "0.00q/s");
+    assert.equal(cheat.avgEl.textContent, "Avg. 4.00 q/s");
 
     cheat.run();
     assert.equal(cheat.enabled, false);
-    assert.equal(rateTick, null);
-    assert.equal(cheat.rateEl.textContent, "0q/s");
+    assert.equal(cheat.rateEl.textContent, "0.00q/s");
+    assert.equal(cheat.avgEl.textContent, "Avg. 0.00 q/s");
     assert.equal(headNodes.length, 0);
     assert.equal(MockMedia.prototype.play, origPlay);
 
